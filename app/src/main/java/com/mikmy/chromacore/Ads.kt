@@ -63,10 +63,10 @@ class Ads(private val activity: Activity) {
                     }
                 },
                 { requestError ->
-                    // No consent info (offline, outside the EEA, whatever).
-                    // Initialise anyway; the SDK serves non-personalised ads.
+                    // The update failed (offline, say). Consent gathered in an
+                    // earlier session still counts; without it, no ads.
                     Log.w(TAG, "consent update: ${requestError.message}")
-                    initialise()
+                    if (consent.canRequestAds()) initialise()
                 }
             )
         } catch (e: Throwable) {
